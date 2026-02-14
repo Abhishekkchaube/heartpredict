@@ -1,9 +1,10 @@
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Activity, User, Calendar, FileText, AlertTriangle, CheckCircle } from "lucide-react";
+import { Activity, User, Calendar, FileText, AlertTriangle, CheckCircle, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { usePredictions } from "@/hooks/use-predictions";
+import { useUsers } from "@/hooks/use-users";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -127,20 +128,37 @@ function PatientDashboard({ history, user }: { history: any[], user: any }) {
 }
 
 function DoctorDashboard() {
+  const { patients } = useUsers();
+  
   return (
-    <div className="text-center py-12 bg-white rounded-xl border border-slate-200 shadow-sm">
-      <div className="max-w-md mx-auto">
-        <div className="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
-          <User className="w-8 h-8" />
-        </div>
-        <h2 className="text-2xl font-bold text-slate-900">Doctor Portal</h2>
-        <p className="text-slate-500 mt-2">
-          Access patient records, review prediction alerts, and manage appointments.
-        </p>
-        <div className="mt-8">
-           <Link href="/patients">
-             <Button>View Assigned Patients</Button>
-           </Link>
+    <div className="space-y-6">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <Card className="glass-card">
+          <CardHeader className="flex flex-row items-center justify-between pb-2">
+            <CardTitle className="text-sm font-medium text-slate-500">Total Patients</CardTitle>
+            <Users className="w-4 h-4 text-blue-500" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{patients?.length || 0}</div>
+            <p className="text-xs text-slate-500 mt-1">Registered in system</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-8 text-center">
+        <div className="max-w-md mx-auto">
+          <div className="w-16 h-16 bg-blue-50 text-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <User className="w-8 h-8" />
+          </div>
+          <h2 className="text-2xl font-bold text-slate-900">Doctor Portal</h2>
+          <p className="text-slate-500 mt-2">
+            Access patient records, review prediction alerts, and manage appointments.
+          </p>
+          <div className="mt-8">
+             <Link href="/patients">
+               <Button>View All Patient Records</Button>
+             </Link>
+          </div>
         </div>
       </div>
     </div>

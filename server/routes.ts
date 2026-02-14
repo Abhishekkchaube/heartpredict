@@ -69,8 +69,12 @@ export async function registerRoutes(
 
   // === User/Doctor Routes ===
   app.get(api.users.listDoctors.path, async (req, res) => {
-    const doctors = await storage.getDoctors(req.query.search as string);
-    res.json(doctors);
+    // Return all users for admin to filter, or just doctors for others
+    // For simplicity in MVP, we fetch all and let client filter if needed, 
+    // but better to have a generic user list for admin
+    const users = await storage.getDoctors(); // This currently only returns doctors
+    const patients = await storage.getPatients();
+    res.json([...users, ...patients]);
   });
 
   app.post(api.users.createDoctor.path, async (req, res) => {

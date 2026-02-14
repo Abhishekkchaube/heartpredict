@@ -13,6 +13,7 @@ import Predict from "@/pages/Predict";
 import History from "@/pages/History";
 import Admin from "@/pages/Admin";
 import Patients from "@/pages/Patients";
+import SearchDoctors from "@/pages/SearchDoctors";
 import Feedback from "@/pages/Feedback";
 import NotFound from "@/pages/not-found";
 
@@ -44,6 +45,9 @@ function Router() {
       </Route>
       <Route path="/history">
         <ProtectedRoute component={History} allowedRoles={["patient"]} />
+      </Route>
+      <Route path="/search-doctors">
+        <ProtectedRoute component={SearchDoctors} allowedRoles={["patient"]} />
       </Route>
        <Route path="/feedback">
         <ProtectedRoute component={Feedback} allowedRoles={["patient"]} />
